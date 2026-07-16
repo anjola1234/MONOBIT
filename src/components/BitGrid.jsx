@@ -1,18 +1,19 @@
-export default function BitGrid({ bits, label, labelClass, fillClass }) {
+export default function BitGrid({ bits, label, tagClass, dotOnColor }) {
   return (
-    <div>
-      <div className="mb-2 flex items-center justify-between">
-        <span className={`font-mono text-xs uppercase tracking-wider ${labelClass}`}>
+    <div className="rounded-md bg-surface p-5 shadow-sm">
+      <div className="flex items-center justify-between">
+        <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${tagClass}`}>
           {label}
         </span>
-        <span className="font-mono text-xs text-fg-muted">{bits.length} bits</span>
+        <span className="text-[11px] text-neutral-700">{bits.length} bits</span>
       </div>
-      <div className="flex flex-wrap gap-0.5 rounded-md border border-panel bg-ink p-2">
+      <div className="mt-3 flex flex-wrap gap-0.5 rounded-sm bg-cream p-2.5">
         {bits.split('').map((bit, i) => (
           <span
             key={i}
             title={`bit ${i}: ${bit}`}
-            className={`inline-block h-2.5 w-2.5 rounded-xs ${bit === '1' ? fillClass : 'bg-panel'}`}
+            className="inline-block h-[7px] w-[7px] rounded-[2px]"
+            style={{ background: bit === '1' ? dotOnColor : 'var(--color-neutral-300)' }}
           />
         ))}
       </div>

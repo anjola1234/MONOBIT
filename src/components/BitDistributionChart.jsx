@@ -1,28 +1,47 @@
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
+function Bar({ heightPct, count, colorVar }) {
+  return (
+    <div
+      className="flex max-w-[120px] flex-1 items-start justify-center rounded-t-lg transition-[height] duration-300 ease-out"
+      style={{ height: `${heightPct}%`, background: colorVar }}
+    >
+      <span className="mt-1.5 text-xs font-semibold text-cream">{count}</span>
+    </div>
+  )
+}
 
-export default function BitDistributionChart({ trueAnalysis, lcgAnalysis }) {
-  const data = [
-    { bit: '0', 'True RNG': trueAnalysis.zerosCount, LCG: lcgAnalysis.zerosCount },
-    { bit: '1', 'True RNG': trueAnalysis.onesCount, LCG: lcgAnalysis.onesCount },
-  ]
+export default function BitDistributionChart({ trueAnalysis, lcgAnalysis, bitLength }) {
+  const n = bitLength || 1
+  const pct = (count) => Math.max(2, (count / n) * 100)
 
   return (
-    <div className="rounded-lg border border-panel bg-panel/40 p-5">
-      <h3 className="font-mono text-xs uppercase tracking-wider text-fg-muted">
-        Bit distribution
-      </h3>
-      <div className="mt-4 h-64">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#1F2430" />
-            <XAxis dataKey="bit" stroke="#8B93A7" fontSize={12} />
-            <YAxis stroke="#8B93A7" fontSize={12} />
-            <Tooltip contentStyle={{ background: '#131722', border: '1px solid #1F2430', fontSize: 12 }} />
-            <Legend wrapperStyle={{ fontSize: 12 }} />
-            <Bar dataKey="True RNG" fill="#5FD4C4" radius={[4, 4, 0, 0]} />
-            <Bar dataKey="LCG" fill="#E8A33D" radius={[4, 4, 0, 0]} />
-          </BarChart>
-        </ResponsiveContainer>
+    <div className="rounded-md bg-surface p-5 shadow-sm">
+      <h3 className="text-[17px]">Bit distribution</h3>
+      <p className="mt-1 text-[13px] text-neutral-700 opacity-80">
+        How many 0s and 1s each source produced, out of {bitLength} bits.
+      </p>
+      <div className="mt-3 flex h-[160px] items-end gap-6">
+        <div className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
+          <div className="flex h-full w-full items-end justify-center gap-2.5">
+            <Bar heightPct={pct(trueAnalysis.zerosCount)} count={trueAnalysis.zerosCount} colorVar="var(--color-sage-500)" />
+            <Bar heightPct={pct(lcgAnalysis.zerosCount)} count={lcgAnalysis.zerosCount} colorVar="var(--color-accent-500)" />
+          </div>
+          <span className="text-xs text-neutral-700">0s</span>
+        </div>
+        <div className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
+          <div className="flex h-full w-full items-end justify-center gap-2.5">
+            <Bar heightPct={pct(trueAnalysis.onesCount)} count={trueAnalysis.onesCount} colorVar="var(--color-sage-500)" />
+            <Bar heightPct={pct(lcgAnalysis.onesCount)} count={lcgAnalysis.onesCount} colorVar="var(--color-accent-500)" />
+          </div>
+          <span className="text-xs text-neutral-700">1s</span>
+        </div>
+      </div>
+      <div className="mt-2 flex gap-5">
+        <span className="flex items-center gap-1.5 text-xs text-neutral-700">
+          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-sage-500" />True RNG
+        </span>
+        <span className="flex items-center gap-1.5 text-xs text-neutral-700">
+          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-accent-500" />LCG
+        </span>
       </div>
     </div>
   )

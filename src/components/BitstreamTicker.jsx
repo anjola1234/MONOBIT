@@ -1,20 +1,16 @@
-import { useMemo } from 'react'
-import { trueRandomBits } from '../lib/trueRandom'
-import { lcgBits, LCG_MODES } from '../lib/lcg'
-
-function BitRow({ bits, colorClass, label }) {
+function BitRow({ bits, label, colorClass }) {
   const doubled = bits + bits // duplicated for a seamless scroll loop
 
   return (
-    <div className="relative overflow-hidden border-b border-panel py-3 last:border-b-0">
-      <div className="pointer-events-none absolute left-0 top-0 z-10 flex h-full w-44 items-center overflow-hidden bg-gradient-to-r from-ink via-ink/95 to-transparent pl-4">
-        <span className="truncate font-mono text-xs uppercase tracking-wide text-fg-muted">
+    <div className="relative overflow-hidden border-b border-divider py-3.5 last:border-b-0">
+      <div className="pointer-events-none absolute left-0 top-0 z-10 flex h-full w-[96px] items-center overflow-hidden bg-gradient-to-r from-surface from-60% to-transparent pl-4 sm:w-[165px]">
+        <span className={`whitespace-nowrap text-[11px] font-semibold uppercase tracking-wide ${colorClass}`}>
           {label}
         </span>
       </div>
-      <div className="ticker-scroll flex w-max whitespace-nowrap pl-48 font-mono text-lg">
+      <div className="ticker-scroll flex w-max whitespace-nowrap pl-[108px] font-mono text-[15px] sm:pl-[180px]">
         {doubled.split('').map((bit, i) => (
-          <span key={i} className={`inline-block w-5 text-center ${colorClass}`}>
+          <span key={i} className={`inline-block w-[18px] text-center ${colorClass}`}>
             {bit}
           </span>
         ))}
@@ -23,14 +19,11 @@ function BitRow({ bits, colorClass, label }) {
   )
 }
 
-export default function BitstreamTicker() {
-  const trueBits = useMemo(() => trueRandomBits(120), [])
-  const lcgLsbBits = useMemo(() => lcgBits(120, 42, LCG_MODES.LSB), [])
-
+export default function BitstreamTicker({ trueBits, lcgBits }) {
   return (
-    <div className="rounded-lg border border-panel bg-panel/40">
-      <BitRow bits={trueBits} colorClass="text-true-signal" label="True RNG" />
-      <BitRow bits={lcgLsbBits} colorClass="text-weak-signal" label="LCG · low bit" />
+    <div className="mt-12 overflow-hidden rounded-lg bg-surface shadow-sm">
+      <BitRow bits={trueBits} label="True RNG" colorClass="text-sage-800" />
+      <BitRow bits={lcgBits} label="LCG · low bit" colorClass="text-accent-700" />
     </div>
   )
 }

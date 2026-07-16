@@ -1,50 +1,49 @@
-function StatusPill({ pass }) {
-  return (
-    <span
-      className={`rounded-full px-2.5 py-0.5 font-mono text-xs ${
-        pass
-          ? 'bg-true-signal/15 text-true-signal'
-          : 'bg-weak-signal/15 text-weak-signal'
-      }`}
-    >
-      {pass ? 'PASS' : 'FAIL'}
-    </span>
-  )
-}
-
 function TestRow({ name, result }) {
   if (!result || result.applicable === false) {
     return (
-      <div className="flex items-center justify-between border-t border-panel py-3 first:border-t-0">
-        <span className="text-sm text-fg-muted">{name}</span>
-        <span className="font-mono text-xs text-fg-muted">not applicable</span>
+      <div className="mt-3 border-t border-divider pt-3">
+        <div className="flex items-center justify-between">
+          <span className="text-sm">{name}</span>
+          <span className="rounded-full bg-neutral-100 px-2.5 py-0.5 text-[11px] font-bold text-neutral-800">N/A</span>
+        </div>
+        <p className="mt-1.5 text-[12.5px] text-neutral-700">
+          The sequence is too biased for this test to give a meaningful reading. See the Frequency test above.
+        </p>
       </div>
     )
   }
 
+  const pass = result.pass
   return (
-    <div className="flex items-center justify-between border-t border-panel py-3 first:border-t-0">
-      <span className="text-sm text-fg-muted">{name}</span>
-      <div className="flex items-center gap-3">
-        <span className="font-mono text-xs text-fg-muted">
-          p = {result.pValue.toFixed(4)}
-        </span>
-        <StatusPill pass={result.pass} />
+    <div className="mt-3 border-t border-divider pt-3">
+      <div className="flex items-center justify-between">
+        <span className="text-sm">{name}</span>
+        <div className="flex items-center gap-2">
+          <span className="text-[12px] text-neutral-700">p = {result.pValue.toFixed(4)}</span>
+          <span
+            className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+              pass ? 'bg-sage-100 text-sage-800' : 'bg-accent-100 text-accent-800'
+            }`}
+          >
+            {pass ? 'PASS' : 'FAIL'}
+          </span>
+        </div>
       </div>
+      <p className="mt-1.5 text-[12.5px] text-neutral-700">
+        {pass ? 'Looks statistically random.' : 'Shows a detectable pattern, not what true randomness looks like.'}
+      </p>
     </div>
   )
 }
 
-export default function ResultCard({ label, colorClass, freqResult, runsResult }) {
+export default function ResultCard({ label, tagClass, freqResult, runsResult }) {
   return (
-    <div className="rounded-lg border border-panel bg-panel/40 p-5">
-      <h3 className={`font-mono text-sm uppercase tracking-wider ${colorClass}`}>
+    <div className="rounded-md bg-surface p-5 shadow-sm">
+      <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${tagClass}`}>
         {label}
-      </h3>
-      <div className="mt-2">
-        <TestRow name="Frequency (Monobit)" result={freqResult} />
-        <TestRow name="Runs" result={runsResult} />
-      </div>
+      </span>
+      <TestRow name="Frequency (Monobit)" result={freqResult} />
+      <TestRow name="Runs" result={runsResult} />
     </div>
   )
 }
